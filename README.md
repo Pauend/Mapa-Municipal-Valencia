@@ -30,8 +30,10 @@ Ara explicaré el criteri que m'he tret per fer açò (la divisió la vaig fer p
     ·**la Canal de Navarrés**: Això va per "las gargamelas d'o xúquer", sotscomarca real, la inclusió de Tous és històrica, llavors Tous (el poble antic) si que mirava a la Canal, el nou si que s'acosta més a la Ribera... La inclusió de Cortes de Pallars té raó doble, la primera és que inicialment no vaig incloure la Vall de Cofrents al meu primer mapa, però amb el temps vaig acceptar que per molt que el fet que siga històricament castellanoparlant no em dóna el dret a mutilar-la del nostre país, una comarca que porta des dels temps de Jaume II amb nós; i al dia de hui ja la inclueixc en els meus projectes. La cosa és que n'ha quedat algun vestigi d'això. La segona raó és això mateix, resulta que Cortes de Pallás fou un municipi que de fet *si* que s'aragonitzà per contacte amb les zones xurres, i amb el criteri del mapa original ja no hi havia problema amb eixe municipi, llavors s'integrà a la Canal. Perquè he mantingut eixa distinció? Dubte si és correcte fer-ho, però el fet que fou aragonesofablant en un punt de la història m'inclina a separar-ho de Cofrents per formar una única comarca amb tots els municipis que mai han parlat cap de les llengües valencianes (català i aragonès / també dites valencià i xurro), amb l'objectiu de que tinga un estatus especial i es rija de manera privativa. Si tingués un municipi on es parlà aragonès, llavors seria una comarca bilingüe i això dificultaria el tema. Però si això és massa no és cap linea roja ni res d'això.
 
     ·Més enllà d'això hi han altres decisions que poden semblar estranyes o incorrectes, segurament per vore la meua visió vos farà falta el document original del 2024 on faig anotacions quan tinc dubtes i a més expandeix amb més informació (pedanies i pobles desapareguts). Quan puga ho penjaré. Igualment si voleu saber alguna cosa en concret o voleu aconsellar-me o indicar-me quines coses es poden millorar, per favor contacteu-me al Twitter en @pauansal (ho agraïx molt)
-  -Explicar les sotscomarques seria massa llarg, remitiu-vos al que acabe d'indicar si voleu saber més.
-  -Un parell de decisions sobre els municipis
+    
+  - Explicar les sotscomarques seria massa llarg, remitiu-vos al que acabe d'indicar si voleu saber més.
+  
+  - Un parell de decisions sobre els municipis
 
      ·**Bel**: Poble separat del Rossell perquè perteneixen a comarques diferents i m'importà que la comarca més menuda no es quedara encara més menuda del que deuria.
 
