@@ -187,7 +187,6 @@ const diccionariPartits = {
 };
 
 /**
- *  MOTOR DE CHROMATISME REGIONAL (A TOTA HORA):
  * Agrupa sectors per la seua comarca mare usant un ton base compartit,
  * però desvia els graus HSL segons el sector local perquè no siguen iguals.
  * Assegura un fort contrast entre comarques veïnes fent salts grans a la roda HSL,
@@ -199,7 +198,7 @@ function obtenirColorCartograficSubcomarca(idComarca, idSector) {
     const cNum = parseInt(idComarca, 10);
     const sNum = idSector ? parseInt(idSector, 10) : 0;
 
-    // 🚀 L'ALGORISME DE DISPERSIÓ DAURADA: Forcem salts de ~132 graus per a evitar que comarques
+    // L'ALGORISME DE DISPERSIÓ DAURADA: Forcem salts de ~132 graus per a evitar que comarques
     // consecutives es claven o compartisquen tons idèntics a la pantalla
     let tonBaseComarca = (cNum * 132.5) % 360;
 
@@ -228,22 +227,22 @@ function up(elementClicat = null) {
     const contenidorInputsVots = document.getElementById('contenidor-inputs-vots-locals');
     
     if (g !== null) {
-        if (activeTier !== 4) {
-            tDetall.innerHTML = activeTier === 0 ? `<strong>Jurisdicció:</strong> Tot el territori valencià.` : `<strong>Demarcació Històrica:</strong> Nivell ${activeTier}, ID: ${g}.`;
+        if (activeTier == 0) {
+            tDetall.innerHTML = activeTier === 0 ? `<strong>Jurisdicció:</strong> l'Antic Regne de València, ara, País Valencià` : `<strong>Demarcació Històrica:</strong> Nivell ${activeTier}, ID: ${g}.`;
             if (targetaEditor) targetaEditor.style.display = 'none';
         } else if (activeTier === 1) {
-            // 🚀 ACTUALITZAT: Nom històric real de la gran Governació General
+            //  ACTUALITZAT: Nom històric real de la gran Governació General
             const nomGovReal = diccionariNomsGovernacions[g] || `Governació General № ${g}`;
-            tDetall.innerHTML = `<strong>Governació General Històrica:</strong> ${nomGovReal}<br><strong>Codi Foral:</strong> T1_G${g}<br><strong>Jurisdicció:</strong> S'ha desdoblat la cambra legislativa autònoma d'aquesta província històrica.`;
+            tDetall.innerHTML = `<strong>Governació:</strong> ${nomGovReal}<br><strong>ID:</strong> T1_G${g}<br><strong>Jurisdicció:</strong> per fer.`;
             if (targetaEditor) targetaEditor.style.display = 'none';
         } else if (activeTier === 2) {
             const nomComarcaReal = diccionariNomsComarques[g] || `Comarca Nº ${g + 1}`;
-            tDetall.innerHTML = `<strong>Demarcació Comarcal:</strong> ${nomComarcaReal}<br><strong>Jurisdicció Històrica:</strong> Codi T2_C${g}<br><strong>Efecte:</strong> S'ha seleccionat la comarca, agrupant els seus municipis.`;
+            tDetall.innerHTML = `<strong>Comarca:</strong> ${nomComarcaReal}<br> ID T2_C${g}<br><strong>Efecte:</strong> per fer.`;
             if (targetaEditor) targetaEditor.style.display = 'none';
         } else if (activeTier === 3) {
-            // 🚀 ACTUALITZAT: Nom d'identitat de la Subcomarca o Sector local
-            const nomSubReal = diccionariNomsSubcomarques[g] || `Subcomarca / Sector № ${g}`;
-            tDetall.innerHTML = `<strong>Subcomarca / Sector Històric:</strong> ${nomSubReal}<br><strong>Codi Local:</strong> T3_S${g}<br><strong>Jurisdicció:</strong> Unitat de detall geogràfic de la malla territorial.`;
+            //  ACTUALITZAT: Nom d'identitat de la Sotscomarca o Sector local
+            const nomSubReal = diccionariNomsSubcomarques[g] || `Sotscomarca / Sector № ${g}`;
+            tDetall.innerHTML = `<strong>Sotscomarca:</strong> ${nomSubReal}<br><strong>ID:</strong> T3_S${g}<br><strong>Jurisdicció:</strong> perfer.`;
             if (targetaEditor) targetaEditor.style.display = 'none';		
 		} else if (activeTier === 4) {
             const nomPobleReal = elementClicat ? elementClicat.getAttribute('data-nom') : null;
@@ -274,7 +273,7 @@ function up(elementClicat = null) {
                 <strong>Població (Ref):</strong> ${habFixes}<br>
                 <strong>Vots totals emesos:</strong> ${votsTeclejatsTotals.toLocaleString()} paperetes<br>
                 <strong>Escrutini Local:</strong> ${resumVotsText || "Sense vots registrats."}<br>
-                <strong>Ressenya:</strong> <em>${dadesGuardades.text || 'Sense informació històrica afegida.'}</em>
+                <strong>Ressenya:</strong> <em>${dadesGuardades.text || 'Sense informació afegida.'}</em>
             `;
 
             idMunicipiEnEdicio = g;
@@ -306,7 +305,7 @@ function up(elementClicat = null) {
             if (targetaEditor) targetaEditor.style.display = 'block';
         }
     } else {
-        tDetall.innerText = "Cap element o demarcació seleccionada en aquest nivell de mapa.";
+        tDetall.innerText = "Res seleccionat.";
         if (targetaEditor) targetaEditor.style.display = 'none';
         idMunicipiEnEdicio = null;
     }
@@ -333,17 +332,17 @@ function renderSelectionColors() {
 
         mapSvg.querySelectorAll('.frag').forEach(path => {
         const valM = path.getAttribute('data-m');
-        const valC = path.getAttribute('data-c'); // 🚀 Afegim lectura de comarca
+        const valC = path.getAttribute('data-c'); // Afegim lectura de comarca
         const valS = path.getAttribute('data-s');
         
         path.classList.remove('sel');
         path.style.fill = ''; 
 
-        // Si el mode exploració territorial està encès, apliquem les gammes harmòniques regional
+        // Si volem vore comarques, apliquem colors
         if (modeExploracioActiu) {
             path.style.fill = obtenirColorCartograficSubcomarca(valC, valS);
         } else {
-            // Pintura de partits clàssica... 👇
+            // Pintura de partits 
             if (baseDadesColorsElectorals[valM] && diccionariPartits[baseDadesColorsElectorals[valM]]) {
                 path.style.fill = diccionariPartits[baseDadesColorsElectorals[valM]].color;
             }
@@ -413,8 +412,8 @@ function refrescarEtiquetesSobreMapa() {
         if (activeTier === 0) { idGrupActiu = "0"; textNomGrup = "Regne de València/República de València"; }
         else if (activeTier === 1) { idGrupActiu = valG; textNomGrup = diccionariNomsGovernacions[parseInt(valG, 10)] || "Governació " + valG; }
         else if (activeTier === 2) { idGrupActiu = valC; textNomGrup = diccionariNomsComarques[parseInt(valC, 10)] || "Comarca " + valC; }
-        else if (activeTier === 3) { idGrupActiu = valS; textNomGrup = diccionariNomsSubcomarques[parseInt(valS, 10)] || "Sector " + valS; }
-        else if (activeTier === 4) { idGrupActiu = valM; const nomAtribut = path.getAttribute('data-nom'); textNomGrup = (nomAtribut && nomAtribut.trim() !== "") ? nomAtribut : "Vila " + (parseInt(valM, 10) + 1); }
+        else if (activeTier === 3) { idGrupActiu = valS; textNomGrup = diccionariNomsSubcomarques[parseInt(valS, 10)] || "Sotscomarca " + valS; }
+        else if (activeTier === 4) { idGrupActiu = valM; const nomAtribut = path.getAttribute('data-nom'); textNomGrup = (nomAtribut && nomAtribut.trim() !== "") ? nomAtribut : "Municipi " + (parseInt(valM, 10) + 1); }
 
         // Mesurem on s'està dibuixant físicament el municipi a la pantalla ara mateix
         const rectPathVisual = path.getBoundingClientRect();
@@ -450,14 +449,14 @@ function refrescarEtiquetesSobreMapa() {
         let xPantalla = dadesGrup.xFinal || (dadesGrup.xSuma / dadesGrup.comptador);
         let yPantalla = dadesGrup.yFinal || (dadesGrup.ySuma / dadesGrup.comptador);
 
-        // 🚀 ESCALADOR UNITARI ADAPTATIU: Canvia l'altura del text en viu segons l'àmbit territorial
+        //  ESCALADOR UNITARI ADAPTATIU: Canvia l'altura del text en viu segons l'àmbit territorial
         let ampleMesurat = dadesGrup.ampleReferencia || (dadesGrup.ampleMaxim / dadesGrup.comptador);
         let midaFontCalculada = 11;
 
         if (activeTier === 0) midaFontCalculada = 24;      // Gran cambra sobirana
         else if (activeTier === 1) midaFontCalculada = 16; // Governacions majoritàries
         else if (activeTier === 2) midaFontCalculada = 13; // Comarques mitjanes
-        else if (activeTier === 3) midaFontCalculada = 11; // Sectors de detall
+        else if (activeTier === 3) midaFontCalculada = 11; // sots de detall
         else if (activeTier === 4) {
             // Municipis: Si el poble fa menys de 25px d'ample, encongim el text per no desbordar els confins
             midaFontCalculada = ampleMesurat < 25 ? 9 : 11;
@@ -806,18 +805,18 @@ function obtenirColorTextSegonsFons(hexcolor) {
  * ==========================================================================
  */
 function calcularEscrutiniGlobal() {
-    const totalMunicipis = 538;
+    const totalMunicipis = 537;
     const vilesGuanyadesPerPartit = {};
     const votsTotalsPerPartit = {}; 
     
-    // 🚀 LLEGIM ELS VALORS EDITABLES: Extraiem els números que has escrit a l'HTML
+    //  LLEGIM ELS VALORS EDITABLES: Extraiem els números que has escrit a l'HTML
     const inpRegne = document.getElementById('escons-parlament-regne');
     const inpG = document.getElementById('escons-parlament-g');
     const inpC = document.getElementById('escons-parlament-c');
 
     const CAMBRA_REGNE_ESCONS = inpRegne ? parseInt(inpRegne.value, 10) || 99 : 99;
     const CAMBRA_GOV_ESCONS = inpG ? parseInt(inpG.value, 10) || 25 : 25;
-    const CAMBRA_COM_ESCONS = inpC ? parseInt(inpC.value, 10) || 11 : 11;
+    const CAMBRA_COM_ESCONS = inpC ? parseInt(inpC.value, 10) || 19 : 19;
 
     Object.keys(diccionariPartits).forEach(k => {
         vilesGuanyadesPerPartit[k] = 0;
@@ -873,7 +872,7 @@ function calcularEscrutiniGlobal() {
     const escrutatsPobEl = document.getElementById('poblacio-escrutada');
     if (escrutatsPobEl) escrutatsPobEl.innerText = `${votsTotalsRegne.toLocaleString()} vots acumulats`;
 
-    // 2. 🚀 MOTOR DE DISTRIBUCIÓ DE CAMBRES SOBIRANES INDEPENDENTS
+    // 2.  MOTOR DE DISTRIBUCIÓ DE CAMBRES SOBIRANES INDEPENDENTS
     const contenidorEscons = document.getElementById('barra-escons-contenidor');
     if (!contenidorEscons) return;
     contenidorEscons.innerHTML = '';
@@ -954,9 +953,9 @@ function calcularEscrutiniGlobal() {
             
             const subTargetaBloc = document.createElement('div');
             subTargetaBloc.style.cssText = "background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 8px;";
-            subTargetaBloc.innerHTML = `<div style="font-size:12px; font-weight:700; color:#4338ca; margin-bottom:6px; border-bottom:1px solid #cbd5e1; padding-bottom:2px;">🏛️ ${etiquetaTitol} (${esconsFixesPerCambraLocal} Diputats propis)</div>`;
+            subTargetaBloc.innerHTML = `<div style="font-size:12px; font-weight:700; color:#4338ca; margin-bottom:6px; border-bottom:1px solid #cbd5e1; padding-bottom:2px;">️ ${etiquetaTitol} (${esconsFixesPerCambraLocal} Diputats )</div>`;
 
-            // 🚀 APLICACIÓ DE LA LLEI D'HONDT REAL: Creem la llista de cocients
+            //  APLICACIÓ DE LA LLEI D'HONDT REAL: Creem la llista de cocients
             const esconsAssignatsHondt = {};
             const llistaCocients = [];
 
@@ -1020,7 +1019,7 @@ function calcularEscrutiniGlobal() {
  * ==========================================================================
  */
 window.addEventListener('DOMContentLoaded', () => {
-    // 🚀 ACTIU: Connectem el desplegable morat a dalt de tot de l'arrancada
+    //  ACTIU: Connectem el desplegable morat a dalt de tot de l'arrancada
 	
 	const inpRegne = document.getElementById('escons-parlament-regne');
     const inpG = document.getElementById('escons-parlament-g');
@@ -1129,7 +1128,7 @@ window.addEventListener('DOMContentLoaded', () => {
             
 					// Invertim la matriu de la pantalla per obtenir la coordenada real interna de l'atles
 					const puntRealSVG = puntSVG.matrixTransform(matriuPantalla.inverse());
-					visorCoordenades.innerText = `X: ${puntRealSVG.x.toFixed(1)} | Y: ${puntRealSVG.y.toFixed(1)}`;
+					visorCoordenades.innerText = `X: ${puntRealSVG.x.toFixed(1)} | Y: ${puntRealSVG.y.toFixed(1)} | Per @pauansal`;
 				}
 			});
 
@@ -1314,7 +1313,7 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         };
     }
-    // 🚀 SENSOR DEL BOTÓ DEL MODE NAVEGACIÓ TERRITORIAL
+    // SENSOR DEL BOTÓ DEL MODE NAVEGACIÓ TERRITORIAL
     const btnExploracio = document.getElementById('btn-toggle-exploracio');
     const areaTaula = document.querySelector('.table-side');
     
@@ -1359,14 +1358,14 @@ window.addEventListener('DOMContentLoaded', () => {
 					const filesCSV = contingutText.split(/\r?\n|\r/);
 					
 					if (filesCSV.length < 2) {
-						alert("⚠️ Error: El fitxer està buit o no es pot llegir.");
+						alert("️ Error: El fitxer està buit o no es pot llegir.");
 						return;
 					}
 
 					// 1. PROCESSAR CAPÇALERA DE PARTITS (Comencen estrictament a la columna 5, índex 4)
 					const primeralinia = filesCSV[0] ? filesCSV[0].trim() : "";
 					if (!primeralinia) {
-						alert("⚠️ Error: La primera línia de la capçalera és buida.");
+						alert("️ Error: La primera línia de la capçalera és buida.");
 						return;
 					}
 					
@@ -1479,11 +1478,11 @@ window.addEventListener('DOMContentLoaded', () => {
 					if (typeof calcularEscrutiniGlobal === 'function') calcularEscrutiniGlobal();
 					if (typeof up === 'function') up(null);
 
-					alert(`🚀 Procés completat! S'han carregat correctament ${vilesActualitzades} municipis. S'han hagut de saltar de manera segura ${vilesSaltadesAmbError} línies amb errors visuals sense congelar l'aplicació.`);
+					alert(` Procés completat! S'han carregat correctament ${vilesActualitzades} municipis. S'han hagut de saltar de manera segura ${vilesSaltadesAmbError} línies amb errors visuals sense congelar l'aplicació.`);
 
 				} catch (errorGlobal) {
 					console.error(errorGlobal);
-					alert("⚠️ S'ha produït un error crític en processar les columnes del CSV.");
+					alert(" S'ha produït un error crític en processar les columnes del CSV.");
 				}
 				
 				inputCsvMassiu.value = '';
@@ -1507,7 +1506,7 @@ window.addEventListener('DOMContentLoaded', () => {
 				const caminsMunicipis = document.querySelectorAll('#election-svg .frag');
 			
 				if (caminsMunicipis.length === 0) {
-					alert("⚠️ Error: No s'ha trobat cap municipi vectorial al mapa en aquest instant per a poder extreure'ls.");
+					alert(" Error: No s'ha trobat cap municipi vectorial al mapa en aquest instant per a poder extreure'ls.");
 					return;
 				}
 

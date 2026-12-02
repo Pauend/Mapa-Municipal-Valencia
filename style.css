@@ -80,7 +80,7 @@ select:focus {
 }
 
 /*  OPTIMITZAT: Eliminem l'àrea gegant estàtica de 3000px perquè el motor actua per viewBox */
-/* Troba aquesta secció al teu style.css i canvia el percentatge per píxels reals 👇 */
+/* Troba aquesta secció al teu style.css i canvia el percentatge per píxels reals  */
 .scroll-area {
     width: 100%; /* Tornem als valors fixos per seguretat de scroll de maquinari */
     height: 100%;
@@ -140,8 +140,8 @@ select:focus {
     stroke: #ffffff; /* Línia de la frontera del municipi */
     stroke-width: 0.1px;
     cursor: pointer; 
-    transition: fill 0.15s ease, stroke 0.15s ease; /* 👈 CORREGIT: S'afegeix el punt i coma que faltava */
-    vector-effect: non-scaling-stroke; /* 👈 ACTIU: Ara el navegador ja interpreta correctament aquesta propietat */
+    transition: fill 0.15s ease, stroke 0.15s ease; /*  CORREGIT: S'afegeix el punt i coma que faltava */
+    vector-effect: non-scaling-stroke; /*  ACTIU: Ara el navegador ja interpreta correctament aquesta propietat */
 }
 
 .frag:hover {
@@ -214,10 +214,10 @@ select:focus {
     line-height: 1.6; 
 }
 
-/* 🔄 OPTIMITZAT: Text visible en alta definició per a l'escala de 1800px */
+/* OPTIMITZAT: Text visible en alta definició per a l'escala de 1800px */
 .etiqueta-mapa {
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 16px; /* 🚀 Abans feia 5px (microscòpic), ara es veu perfecte d'entrada! */
+    font-size: 16px; /*  Abans feia 5px (microscòpic), ara es veu perfecte d'entrada! */
     font-weight: bold;
     fill: #0f172a; /* Text fosc d'alta definició */
     text-anchor: middle; 
@@ -232,7 +232,7 @@ select:focus {
     stroke-linejoin: round;
 }
 
-/* 🗺️ ESTILS PER AL MODE NAVEGACIÓ */
+/* ESTILS PER AL MODE NAVEGACIÓ */
 .mode-exploracio-actiu {
     background-color: #10b981 !important; /* Verd en encendre's */
 }
